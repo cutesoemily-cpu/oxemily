@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xoxemily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            padding-top: 60px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body.notice-active,
+        body.modal-active {
+            overflow: hidden;
+            height: 100vh;
+            position: fixed;
+            width: 100%;
+        }
+        
+        /* Remove all default focus outlines */
+        *:focus {
+            outline: none;
+        }
+        
+        /* Remove tap highlight on mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #0f0f0f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            border-bottom: 1px solid #3f3f3f;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+          
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+          
+        .logo-img {
+            height: 150px;
+            width: auto;
+            margin-top: 10px;
+            margin-left: -30px;
+            transition: none;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+          
+        .header-center-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            margin-left: -200px;
+            cursor: pointer;
+        }
+        
+        .center-overlay {
+            position: relative;
+            display: inline-block;
+            top: -2px;
+        }
+        
+        .center-img {
+            height: 200px;
+            width: auto;
+            max-width: 300px;
+            object-fit: contain;
+            opacity: 0.9;
+            display: block;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .overlay-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            animation: fastFade 0.5s infinite;
+        }
+        
+        @keyframes fastFade {
+            0%   { opacity: 1; }
+            50%  { opacity: 0; }
+            100% { opacity: 1; }
+        }
+          
+        .right-image-container {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            margin-right: -10px;
+            cursor: pointer;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .right-image-container:hover {
+            transform: scale(1.05);
+        }
+          
+        .right-img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50px;
+            border: 2px solid #0088cc;
+            object-fit: cover;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .right-img.ring-animation {
+            animation: ringPulse 1.5s infinite;
+        }
+        
+        @keyframes ringPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 136, 204, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0);
+            }
+        }
+          
+        .container {
+            padding: 10px 20px;
+        }
+          
+        .main-content {
+            width: 100%;
+        }
+        
+        body.notice-active .logo-img,
+        body.notice-active .center-img,
+        body.notice-active .right-img,
+        body.notice-active .thumbnail,
+        body.modal-active .logo-img,
+        body.modal-active .center-img,
+        body.modal-active .right-img,
+        body.modal-active .thumbnail {
+            filter: blur(8px);
+            -webkit-filter: blur(8px);
+            transition: filter 0.2s ease;
+        }
+        
+        .notice-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            pointer-events: auto;
+        }
+        
+        .notice-box {
+            background-color: #1f1f1f;
+            border-radius: 12px;
+            padding: 30px 25px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #D96D6E;
+            animation: fadeIn 0.2s ease;
+            pointer-events: auto;
+            position: relative;
+            z-index: 2001;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .notice-box h2 {
+            color: #ff4d4d;
+            margin-bottom: 15px;
+            font-size: 24px;
+            border-bottom: 1px solid #D96D6E;
+            padding-bottom: 10px;
+        }
+        
+        .notice-box p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .notice-box p span.highlight-text {
+            color: #ff4d4d;
+            font-weight: 600;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: auto;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .btn-ok {
+            background-color: #DA474B;
+            color: white;
+        }
+        
+        .btn-back {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #D96D6E;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+          
+        .video-card {
+            background-color: transparent;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+          
+        .thumbnail {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background-color: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0;
+            transition: none;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+          
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+          
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 3px 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 2;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            width: 150px;
+            background-color: #0088cc;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 2100;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -75px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            font-size: 12px;
+            pointer-events: none;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #0088cc transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Password Modal Styles - Optimized */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .password-modal.active {
+            display: flex;
+        }
+        
+        .password-box {
+            background-color: #1f1f1f;
+            border-radius: 12px;
+            padding: 20px 25px 15px 25px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #D96D6E;
+            animation: fadeIn 0.2s ease;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .password-box h3 {
+            color: #ff4d4d;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            background-color: #333;
+            border: 1px solid #D96D6E;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .password-input:focus {
+            border-color: #D96D6E;
+        }
+        
+        .password-input.error-placeholder::placeholder {
+            color: #ff4d4d;
+            opacity: 1;
+        }
+        
+        .password-input::placeholder {
+            color: #aaa;
+            opacity: 1;
+        }
+        
+        /* Custom Eye Icon - No Glitch, No Flash */
+        .custom-eye-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            z-index: 10;
+            pointer-events: auto;
+            background: transparent;
+            border: none;
+            transition: none;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            backface-visibility: hidden;
+        }
+        
+        .custom-eye-icon:hover {
+            color: #ff4d4d;
+        }
+        
+        .eye-svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            display: block;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .password-error {
+            color: #ff4d4d;
+            margin-bottom: 5px;
+            font-size: 14px;
+            min-height: 20px;
+            display: none;
+        }
+        
+        .password-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-direction: row-reverse;
+            margin-top: 10px;
+        }
+        
+        .password-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: none;
+            flex: 1;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .password-btn-submit {
+            background-color: #DA474B;
+            color: white;
+        }
+        
+        .password-btn-cancel {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #D96D6E;
+        }
+        
+        .hint-container {
+            margin-top: -5px;
+            margin-bottom: 5px;
+            position: relative;
+            padding-top: 0px;
+        }
+        
+        .hint-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #D96D6E, #ff4d4d, #D96D6E, transparent);
+            border-radius: 2px;
+            margin-top: 5px;
+        }
+        
+        .password-hint-box {
+            color: #219A38;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: none;
+            padding: 5px 0;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        
+        .password-hint-box:hover {
+            background-color: #3a3a3a;
+        }
+        
+        @media (max-width: 1200px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .header-center-image {
+                margin-left: -170px;
+            }
+            
+            .center-img {
+                height: 170px;
+                max-width: 270px;
+            }
+        }
+          
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+              
+            .right-img {
+                height: 45px;
+                width: 45px;
+            }
+            
+            .center-img {
+                height: 130px;
+                max-width: 220px;
+            }
+            
+            .header-center-image {
+                margin-left: -100px;
+            }
+            
+            .notice-box {
+                width: 95%;
+                padding: 25px 20px;
+            }
+            
+            body.notice-active .logo-img,
+            body.notice-active .center-img,
+            body.notice-active .right-img,
+            body.notice-active .thumbnail,
+            body.modal-active .logo-img,
+            body.modal-active .center-img,
+            body.modal-active .right-img,
+            body.modal-active .thumbnail {
+                filter: blur(6px);
+                -webkit-filter: blur(6px);
+            }
+        }
+          
+        @media (max-width: 576px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+              
+            .right-img {
+                height: 40px;
+                width: 40px;
+            }
+            
+            .center-img {
+                height: 140px;
+                max-width: 240px;
+            }
+            
+            .header-center-image {
+                margin-left: -20px;
+            }
+            
+            .tooltip-text {
+                width: 130px;
+                margin-left: -65px;
+            }
+            
+            .btn {
+                padding: 12px 16px;
+                font-size: 16px;
+            }
+            
+            body.notice-active .logo-img,
+            body.notice-active .center-img,
+            body.notice-active .right-img,
+            body.notice-active .thumbnail,
+            body.modal-active .logo-img,
+            body.modal-active .center-img,
+            body.modal-active .right-img,
+            body.modal-active .thumbnail {
+                filter: blur(5px);
+                -webkit-filter: blur(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="https://i.postimg.cc/qMvvNn9Y/file-0000000050f871faa735d51539a3e65c.png" alt="Site Logo" class="logo-img">
+        </div>
+        
+        <div class="header-center-image" id="centerImageContainer">
+            <div class="center-overlay">
+                <img src="https://i.postimg.cc/d1zTcM1Q/20260223-135703.png" class="center-img" id="mainCenterImg">
+                <img src="https://i.postimg.cc/C11LPcsz/20260223-135730.png" class="center-img overlay-img" id="overlayCenterImg">
+            </div>
+        </div>
+        
+        <div class="right-image-container tooltip" id="telegramProfile">
+            <img src="https://i.postimg.cc/NMF78p1S/image_jpg.jpg" alt="Right Side Image" class="right-img" id="animatedProfileImg">
+            <span class="tooltip-text">Telegram: @xoxemily এ যান</span>
+        </div>
+    </header>
+    
+    <div class="container">
+        <main class="main-content" id="mainContent">
+            <div class="video-grid" id="videoGrid">
+            </div>
+        </main>
+    </div>
+    
+    <div class="notice-overlay" id="noticeOverlay">
+        <div class="notice-box" id="noticeBox">
+            <h2>ATTENTION! This site contains adult content!</h2>
+            <p>By entering this website, <span class="highlight-text">I acknowledge that I am 18 years of age or older.</span></p>
+            <div class="button-container">
+                <button class="btn btn-ok" id="okButton">I am 18 or older - Enter</button>
+                <button class="btn btn-back" id="backButton">I am under 18 - Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal with Fixed Eye Icon -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-box">
+            <h3>Video Locked</h3>
+            <div class="password-input-wrapper">
+                <input type="password" class="password-input" id="passwordInput" placeholder="Enter password" autocomplete="off">
+                <div class="custom-eye-icon" id="customEyeIcon">
+                    <!-- Eye Closed SVG (Shows when password is hidden) -->
+                    <svg class="eye-svg" viewBox="0 0 24 24" id="eyeClosedSvg">
+                        <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                    </svg>
+                    <!-- Eye Open SVG (Shows when password is visible) -->
+                    <svg class="eye-svg" viewBox="0 0 24 24" id="eyeOpenSvg" style="display: none;">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="password-error" id="passwordError"></div>
+            
+            <div class="hint-container">
+                <div class="password-hint-box" id="passwordHintBox">
+                    Who can get the password?
+                </div>
+                <div class="hint-line"></div>
+            </div>
+            
+            <div class="password-buttons">
+                <button class="password-btn password-btn-submit" id="submitPassword">Submit</button>
+                <button class="password-btn password-btn-cancel" id="cancelPassword">Cancel</button>
+            </div>
+        </div>
+    </div>
+      
+    <script>
+        (function() {
+            const profileImages = [
+                "https://i.postimg.cc/NMF78p1S/image_jpg.jpg",
+                "https://i.postimg.cc/MHj7NHrw/6138a026-6afd-4d11-9b55-71cb9bb19714.jpg",
+                "https://i.postimg.cc/MZcgqYh5/4f982161-87f8-48ab-89e6-655ef4d58a13.jpg",
+                "https://i.postimg.cc/7h7kJ3gp/5a723a9eca2e7c9478f6680dbb2fa01b.jpg"
+            ];
+            
+            const displayDurations = [500, 500, 500, 200];
+            
+            const profileImg = document.getElementById('animatedProfileImg');
+            let currentImageIndex = 0;
+            
+            profileImg.classList.add('ring-animation');
+            
+            function changeProfileImage() {
+                currentImageIndex = (currentImageIndex + 1) % profileImages.length;
+                profileImg.src = profileImages[currentImageIndex];
+                setTimeout(changeProfileImage, displayDurations[currentImageIndex]);
+            }
+            
+            setTimeout(changeProfileImage, displayDurations[0]);
+            
+            const telegramUsername = 'xoxemily';
+            const defaultMessage = 'Live sex';
+            
+            function openTelegramWithMessage(username, message) {
+                const encodedMessage = encodeURIComponent(message);
+                // সরাসরি টেলিগ্রাম অ্যাপ ওপেন করার লিংক
+                window.location.href = `tg://resolve?domain=${username}&text=${encodedMessage}`;
+            }
+            
+            function openTelegramWithoutMessage(username) {
+                // সরাসরি টেলিগ্রাম প্রোফাইল ওপেন করার লিংক
+                window.location.href = `tg://resolve?domain=${username}`;
+            }
+            
+            const centerImageContainer = document.getElementById('centerImageContainer');
+            
+            centerImageContainer.addEventListener('click', function(e) {
+                if (document.body.classList.contains('notice-active') || document.body.classList.contains('modal-active')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+                openTelegramWithMessage(telegramUsername, defaultMessage);
+            });
+            
+            const telegramProfile = document.getElementById('telegramProfile');
+            
+            telegramProfile.addEventListener('click', function(e) {
+                if (document.body.classList.contains('notice-active') || document.body.classList.contains('modal-active')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+                openTelegramWithoutMessage(telegramUsername);
+            });
+            
+            const thumbnailImages = [
+                "https://i.postimg.cc/qR2CDWd0/(m-q-Y0Y6Ybe-GNd-Hgaaaa)(mh-k-Wm1EU4Hiu1-z-LFp)0.jpg",
+                "https://i.postimg.cc/XNHVSQ77/original-31237175.jpg",
+                "https://i.postimg.cc/ydfzK8Kn/0199292f-f7da-78d7-b9c2-875c2fbcb57e.jpg",
+                "https://i.postimg.cc/8PfV8G0j/(m-q-YSP6VZbe-GNd-Hgaaaa)(mh-re-Qq-KExbysemlz-VO)0.jpg",
+                "https://i.postimg.cc/63bFSbVs/(m-q7HP04Zbe-GNd-Hgaaaa)(mh-abo2XWbIi9Fz6BU6)0.jpg",
+                "https://i.postimg.cc/J4kS6qsQ/rs-fit-480-270.png",
+                "https://i.postimg.cc/KYJWkpWX/0197e874-362c-7428-972a-bd13286670f8.png",
+                "https://i.postimg.cc/hG6W6CqK/(m-q-R3VU8Ybe-GNd-Hgaaaa)(mh-19Siz-Oi-Iia1XP2Qb)0.jpg",
+                "https://i.postimg.cc/8P13K8rY/(m-q-Z7417Zbe-GNd-Hgaaaa)(mh-Jg-Rj-Ar3k-T1vekx-Gf)0.jpg",
+                "https://i.postimg.cc/1XWK7jLG/(m-q-S52MG0be-GNd-Hgaaaa)(mh-BX2Qbr4ao-GIelp-Hg)0.jpg",
+                "https://i.postimg.cc/q78xHRPp/(m-q4ZXT8Zbe-GNd-Hgaaaa)(mh-pzu-Rz-J1Lbr-Qpe-Lk6)0.jpg",
+                "https://i.postimg.cc/LsBL0WPL/(m-q-KP59TZbe-GNd-Hgaaaa)(mh-KF-yyr9E8h-Wx-Oay-I)0.jpg",
+                "https://i.postimg.cc/fTtXhyXD/(m-q-OQKJHZbe-GNd-Hgaaaa)(mh-dc2CGRAxrsqlx-C56)0.jpg",
+                "https://i.postimg.cc/sXgQHgs3/(m-q6Q0VMZbe-GNd-Hgaaaa)(mh-g66o-VBBwk-Zb-Yyu-He)0.jpg",
+                "https://i.postimg.cc/13089q3Y/(m-q7-LSPZbe-GNd-Hgaaaa)(mh-ux-O6K5x-mlp-XKl-Mc)0.jpg",
+                "https://i.postimg.cc/k4GGFYv2/(m-q-KH-V-Ybe-GNd-Hgaaaa)(mh-z-VLX7PNRAIYZWESb)0.jpg",
+                "https://i.postimg.cc/wxsJC3DR/(m-e-GNd-Hgaaaa)(mh-Gsp-I-Dx3YX4e-Pn-ZI)16.jpg",
+                "https://i.postimg.cc/DzMJDKZ8/(m-q-HO8X6Ybe-GNd-Hgaaaa)(mh-D7v-Mqfn-OAAAGsl-YF)0.jpg",
+                "https://i.postimg.cc/5NVHDgxR/(m-q-I64T3Ybe-GNd-Hgaaaa)(mh-3y-ZSva-WFh3Ud-Hy-Cx)0.jpg",
+                "https://i.postimg.cc/6QgqcLjV/(m-q-P31I5Ybe-GNd-Hgaaaa)(mh-O69t0TGryw-O1LVb-F)0.jpg",
+                "https://i.postimg.cc/tTFq50Vg/(m-q-UZ5T2Ybe-GNd-Hgaaaa)(mh-H0d-S4ckmg-B9h-Su-Xa)0.jpg",
+                "https://i.postimg.cc/d0ywsM6Z/(m-q-QOO6Ybe-GNd-Hgaaaa)(mh-l-3FLxrac8Vi-IZw-Y)0.jpg",
+                "https://i.postimg.cc/pXLv95kd/(m-e-GNd-Hgaaaa)(mh-h-Ha-T7r-CCt0Hbq-WGM)7.jpg",
+                "https://i.postimg.cc/LsLFdt4z/(m-e-GNd-Hgaaaa)(mh-tu6p-Sq7K77yo1VMm)13.jpg",
+                "https://i.postimg.cc/tJrLdDDs/(m-e-GNd-Hgaaaa)(mh-Uy-Tp35Y2LMO-IOqd)4.jpg",
+                "https://i.postimg.cc/fbDk4HcP/(m-e-GNd-Hgaaaa)(mh-c-VWHY0p-khxr-DVMl)14.jpg",
+                "https://i.postimg.cc/rsBFfgFq/(m-e-GNd-Hgaaaa)(mh-Ag-Ta3x-K1HM0jck-Pg)16.jpg",
+                "https://i.postimg.cc/8PvC78t6/(m-e-GNd-Hgaaaa)(mh-xm-O3C1p-XGrarz-JKP)16.jpg",
+                "https://i.postimg.cc/BvSZ7js8/(m-e-GNd-Hgaaaa)(mh-jr-TE9ADJnwr48Qbw)2.jpg",
+                "https://i.postimg.cc/c6G0RHTz/(m-e-GNd-Hgaaaa)(mh-0NXnqx-Ws-faj-CVXs)5.jpg",
+                "https://i.postimg.cc/SNczwz06/(m-e-GNd-Hgaaaa)(mh-FIE5Qtjq-Tp-Bm2q-Ik)12.jpg",
+                "https://i.postimg.cc/JnysKscB/(m-e-GNd-Hgaaaa)(mh-FBp-J90JSSpe-Zj-OIl)6.jpg",
+                "https://i.postimg.cc/rsxKX7H0/(m-e-GNd-Hgaaaa)(mh-J5Rp-DWhx-Quc-Qz)14.jpg",
+                "https://i.postimg.cc/vHw4LH14/(m-q7KH63Zbe-GNd-Hgaaaa)(mh-7Yyq7Rc3-e-Oam-SUR)0.jpg",
+                "https://i.postimg.cc/kgfDmQTX/(m-e-GNd-Hgaaaa)(mh-z-Vf-TP56Ecd9i6l-DH)9.jpg",
+                "https://i.postimg.cc/HLMG2H8D/(m-q-XXTTGZbe-GNd-Hgaaaa)(mh-u-ZIRnf4Fb-C3WCRA)0.jpg",
+                "https://i.postimg.cc/ZYcGjwnH/(m-e-GNd-Hgaaaa)(mh-it-ZAEDfgw-ZNyn-X9y)1.jpg",
+                "https://i.postimg.cc/qvtWJ0LS/(m-q1OIINYbe-GNd-Hgaaaa)(mh-s6OEjn-Qaok-QPO8a-Z)0.jpg",
+                "https://i.postimg.cc/764Rnzyt/(m-q-QZ8YJYbe-GNd-Hgaaaa)(mh-VKRc-KD3q-Vp-Tj-Va-Z)0.jpg",
+                "https://i.postimg.cc/fy2gsg0W/(m-q-RHIK8Xbe-GNd-Hgaaaa)(mh-Z0rxp-AQ8Lo7-QTr0)0.jpg",
+                "https://i.postimg.cc/yYxbjBwx/(m-q-4927Xbe-GNd-Hgaaaa)(mh-JEu-EOals-GT6g-EJ3Y)0.jpg",
+                "https://i.postimg.cc/Y98dNyRG/(m-e-GNd-Hgaaaa)(mh-WXLh6rfic-OLsrt-Nr)6.jpg",
+                "https://i.postimg.cc/MKn9R5QX/(m-e-GNd-Hgaaaa)(mh-ERqcu-DIK0z-Sf-478)6.jpg",
+                "https://i.postimg.cc/D08PrfmC/(m-e-GNd-Hgaaaa)(mh-8es9ae-VEm-LSIUb-ZB)3.jpg",
+                "https://i.postimg.cc/jSV4fbTz/(m-e-GNd-Hgaaaa)(mh-RRTS2XAJs7ej-Xn-Xd)15.jpg",
+                "https://i.postimg.cc/8C4Rxfvg/(m-q64ZMSXbe-GNd-Hgaaaa)(mh-nos-OK9t7-e-F7p-Q4v)0.jpg",
+                "https://i.postimg.cc/prwzKDwH/(m-q-MSNURXbe-GNd-Hgaaaa)(mh-vsql-Vsg-F-b-Uk-Cg-W)0.jpg",
+                "https://i.postimg.cc/PrDmTRDL/(m-q-W006OXbe-GNd-Hgaaaa)(mh-K7pv9V-Hvy4y-Zs-)0.jpg",
+                "https://i.postimg.cc/6Tx48BZd/(m-q-ZSXSHXbe-GNd-Hgaaaa)(mh-qep-A2-o1hsuzo97x)0.jpg",
+                "https://i.postimg.cc/tgNkymLD/(m-e-GNd-Hgaaaa)(mh-XDDDd0XNVe-Fp-Xyc7)3.jpg"
+            ];
+              
+            const fixedTimes = [
+                "8:23", "9:07", "10:15", "11:42", "12:08",
+                "8:45", "9:32", "10:58", "11:19", "12:37",
+                "13:04", "14:21", "15:49", "16:13", "17:05",
+                "13:28", "14:53", "15:17", "16:44", "17:36",
+                "18:02", "19:41", "20:14", "8:56", "9:48",
+                "18:27", "19:15", "20:38", "8:12", "9:54",
+                "10:33", "11:07", "12:51", "13:42", "14:09",
+                "10:26", "11:51", "12:24", "13:59", "14:38",
+                "15:26", "16:59", "17:48", "18:15", "19:33",
+                "15:53", "16:28", "17:59", "18:49", "20:27"
+            ];
+            
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            function shuffleVideosAndRender() {
+                const combined = thumbnailImages.map((img, index) => ({
+                    thumbnail: img,
+                    time: fixedTimes[index]
+                }));
+                
+                const shuffled = shuffleArray([...combined]);
+                
+                const shuffledThumbnails = shuffled.map(item => item.thumbnail);
+                const shuffledTimes = shuffled.map(item => item.time);
+                
+                const shuffledVideos = [];
+                for (let i = 1; i <= 50; i++) {
+                    shuffledVideos.push({
+                        id: i,
+                        time: shuffledTimes[i - 1],
+                        thumbnail: shuffledThumbnails[i - 1]
+                    });
+                }
+                
+                videoGrid.innerHTML = '';
+                
+                shuffledVideos.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'video-card';
+                    videoCard.setAttribute('data-video-id', video.id);
+                    videoCard.innerHTML = `<div class="thumbnail">
+                        <img src="${video.thumbnail}" alt="Video Thumbnail" loading="lazy">
+                        <div class="duration">${video.time}</div>
+                    </div>`;
+                    
+                    videoCard.addEventListener('click', function(e) {
+                        if (document.body.classList.contains('notice-active') || document.body.classList.contains('modal-active')) return;
+                        showPasswordModal();
+                    });
+                    
+                    videoGrid.appendChild(videoCard);
+                });
+                
+                scheduleNextShuffle();
+            }
+            
+            function scheduleNextShuffle() {
+                const now = new Date();
+                const nextMidnight = new Date(
+                    now.getFullYear(),
+                    now.getMonth(),
+                    now.getDate() + 1,
+                    0, 0, 0
+                );
+                
+                const timeUntilMidnight = nextMidnight - now;
+                
+                if (window.shuffleTimer) {
+                    clearTimeout(window.shuffleTimer);
+                }
+                
+                window.shuffleTimer = setTimeout(() => {
+                    shuffleVideosAndRender();
+                }, timeUntilMidnight);
+            }
+              
+            function generateFixedVideoData(count) {
+                const videos = [];
+                for (let i = 1; i <= count; i++) {  
+                    videos.push({
+                        id: i,
+                        time: fixedTimes[i - 1],
+                        thumbnail: thumbnailImages[i - 1]
+                    });
+                }
+                return videos;
+            }
+              
+            const videos = generateFixedVideoData(50);
+              
+            function generateThumbnail(video) {
+                return `<div class="thumbnail">
+                            <img src="${video.thumbnail}" alt="Video Thumbnail" loading="lazy">
+                            <div class="duration">${video.time}</div>
+                        </div>`;
+            }
+              
+            const videoGrid = document.getElementById('videoGrid');
+              
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.setAttribute('data-video-id', video.id);
+                videoCard.innerHTML = generateThumbnail(video);
+                
+                videoCard.addEventListener('click', function(e) {
+                    if (document.body.classList.contains('notice-active') || document.body.classList.contains('modal-active')) return;
+                    showPasswordModal();
+                });
+                
+                videoGrid.appendChild(videoCard);
+            });
+            
+            const noticeOverlay = document.getElementById('noticeOverlay');
+            const okButton = document.getElementById('okButton');
+            const backButton = document.getElementById('backButton');
+            const body = document.body;
+            
+            body.classList.add('notice-active');
+            
+            noticeOverlay.addEventListener('click', function(e) {
+                if (e.target === noticeOverlay) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+            
+            okButton.addEventListener('click', function() {
+                noticeOverlay.style.display = 'none';
+                body.classList.remove('notice-active');
+            });
+            
+            backButton.addEventListener('click', function() {
+                document.body.innerHTML = `
+                    <div style="
+                        background-color: #0f0f0f; 
+                        height: 100vh; 
+                        width: 100vw;
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        z-index: 999999;
+                        display: flex; 
+                        align-items: center; 
+                        justify-content: center; 
+                        font-family: 'Segoe UI', Tahoma, sans-serif;
+                    ">
+                        <div style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            
+                            <img src="https://i.postimg.cc/qMvvNn9Y/file-0000000050f871faa735d51539a3e65c.png" 
+                                 style="width: 200px; height: auto; display: block; transform: translateY(-75px);">
+                            
+                            <div style="
+                                position: absolute;
+                                text-align: center;
+                                width: 300px;
+                            ">
+                                <p style="
+                                    font-size: 22px; 
+                                    color: #ffffff; 
+                                    margin: 0; 
+                                    font-weight: bold;
+                                    line-height: 1.4;
+                                ">
+                                    This website is only for those <br> over 18 years of age.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+                document.body.style.overflow = "hidden";
+            });
+            
+            const now = new Date();
+            const todayMidnight = new Date(
+                now.getFullYear(),
+                now.getMonth(),
+                now.getDate(),
+                0, 0, 0
+            );
+            
+            if (now >= todayMidnight) {
+                const lastShuffleDate = localStorage.getItem('lastShuffleDate');
+                const todayDateStr = now.toDateString();
+                
+                if (lastShuffleDate !== todayDateStr) {
+                    shuffleVideosAndRender();
+                    localStorage.setItem('lastShuffleDate', todayDateStr);
+                } else {
+                    scheduleNextShuffle();
+                }
+            } else {
+                scheduleNextShuffle();
+            }
+
+            // Password Modal Logic with Fixed Eye Icon and Scroll Lock
+            const passwordModal = document.getElementById('passwordModal');
+            const passwordInput = document.getElementById('passwordInput');
+            const customEyeIcon = document.getElementById('customEyeIcon');
+            const eyeOpenSvg = document.getElementById('eyeOpenSvg');
+            const eyeClosedSvg = document.getElementById('eyeClosedSvg');
+            const passwordError = document.getElementById('passwordError');
+            const submitPassword = document.getElementById('submitPassword');
+            const cancelPassword = document.getElementById('cancelPassword');
+            const passwordHintBox = document.getElementById('passwordHintBox');
+
+            function showPasswordModal() {
+                passwordModal.classList.add('active');
+                body.classList.add('modal-active'); // Add modal-active class to lock scroll
+                passwordInput.value = '';
+                passwordInput.type = 'password';
+                eyeClosedSvg.style.display = 'block';
+                eyeOpenSvg.style.display = 'none';
+                passwordInput.placeholder = 'Enter password';
+                passwordInput.classList.remove('error-placeholder');
+                passwordError.style.display = 'none';
+                passwordInput.focus();
+            }
+
+            function hidePasswordModal() {
+                passwordModal.classList.remove('active');
+                body.classList.remove('modal-active'); // Remove modal-active class to unlock scroll
+            }
+
+            function checkPassword() {
+                const enteredPassword = passwordInput.value.trim();
+                
+                if (enteredPassword === '') {
+                    passwordInput.placeholder = 'Please enter a password';
+                    passwordInput.classList.add('error-placeholder');
+                    passwordInput.value = '';
+                    passwordError.style.display = 'none';
+                    passwordInput.focus();
+                    return;
+                }
+                
+                passwordInput.placeholder = 'Incorrect password';
+                passwordInput.classList.add('error-placeholder');
+                passwordInput.value = '';
+                passwordError.style.display = 'none';
+                passwordInput.focus();
+            }
+
+            passwordInput.addEventListener('input', function() {
+                if (this.placeholder !== 'Enter password') {
+                    this.placeholder = 'Enter password';
+                    this.classList.remove('error-placeholder');
+                }
+            });
+
+            // Toggle password visibility - Smooth and Stable
+            customEyeIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    eyeClosedSvg.style.display = 'none';
+                    eyeOpenSvg.style.display = 'block';
+                } else {
+                    passwordInput.type = 'password';
+                    eyeClosedSvg.style.display = 'block';
+                    eyeOpenSvg.style.display = 'none';
+                }
+                passwordInput.focus();
+            });
+
+            submitPassword.addEventListener('click', checkPassword);
+
+            cancelPassword.addEventListener('click', hidePasswordModal);
+
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+
+            passwordModal.addEventListener('click', function(e) {
+                if (e.target === passwordModal) {
+                    hidePasswordModal();
+                }
+            });
+
+            passwordHintBox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openTelegramWithMessage(telegramUsername, 'I want the password for your sexy video.');
+            });
+
+        })();
+    </script>
+</body>
+</html>
